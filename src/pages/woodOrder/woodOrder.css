@@ -1,0 +1,150 @@
+@keyframes wo-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes wo-pop {
+  0% {
+    transform: scale(0);
+  }
+  70% {
+    transform: scale(1.25);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes wo-flash {
+  0% {
+    text-shadow: 0 0 0 rgba(251, 191, 36, 0);
+  }
+  30% {
+    text-shadow: 0 0 22px rgba(251, 191, 36, 0.9);
+  }
+  100% {
+    text-shadow: 0 0 0 rgba(251, 191, 36, 0);
+  }
+}
+@keyframes wo-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--r, 0deg));
+  }
+  50% {
+    transform: translateY(-14px) rotate(calc(var(--r, 0deg) + 4deg));
+  }
+}
+@keyframes wo-fall {
+  0% {
+    transform: translateY(-20px) rotate(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(340px) rotate(540deg);
+    opacity: 0;
+  }
+}
+@keyframes wo-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.wo-step {
+  animation: wo-up 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.wo-card {
+  animation: wo-up 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.wo-pop {
+  animation: wo-pop 0.35s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+}
+.wo-flash {
+  animation: wo-flash 0.8s ease-out;
+}
+.wo-float {
+  animation: wo-float 7s ease-in-out infinite;
+}
+.wo-confetti {
+  animation: wo-fall 2.2s ease-in forwards;
+}
+.wo-check {
+  stroke-dasharray: 60;
+  stroke-dashoffset: 60;
+  animation: wo-draw 0.6s 0.25s ease-out forwards;
+}
+
+/* بافت ملایم چوب برای سربرگ */
+.wo-grain {
+  background-image:
+    repeating-linear-gradient(92deg, rgba(255, 255, 255, 0.035) 0 2px, transparent 2px 9px),
+    repeating-linear-gradient(88deg, rgba(0, 0, 0, 0.08) 0 1px, transparent 1px 23px),
+    linear-gradient(135deg, #3b2616, #24160c 60%, #1a100a);
+}
+
+/* اسلایدر */
+.wo-range {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 8px;
+  border-radius: 99px;
+  outline: none;
+  cursor: pointer;
+  background: linear-gradient(to left, #d97706 var(--p), #e7e2da var(--p));
+}
+.wo-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid #d97706;
+  box-shadow: 0 2px 8px rgba(120, 53, 15, 0.35);
+  transition: transform 0.15s;
+}
+.wo-range::-webkit-slider-thumb:hover,
+.wo-range:active::-webkit-slider-thumb {
+  transform: scale(1.18);
+}
+.wo-range::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid #d97706;
+  box-shadow: 0 2px 8px rgba(120, 53, 15, 0.35);
+}
+.wo-range::-moz-range-track {
+  background: transparent;
+}
+.wo-range:focus-visible {
+  box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.3);
+}
+
+.wo-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+.wo-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 9px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wo-step,
+  .wo-card,
+  .wo-pop,
+  .wo-flash,
+  .wo-float,
+  .wo-confetti,
+  .wo-check {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
